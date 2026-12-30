@@ -52,3 +52,11 @@ def test_a_campaign_evening_is_estimated_beyond_the_requirement(session):
         queue_pending(session, survey_id=survey_id, count=JOBS_PER_SURVEY)
 
     assert survey_progress(session, 1).estimated_time_left > REQUIREMENT
+
+
+def test_two_surveys_of_45_summaries_give_exactly_30_min(session):
+    # La file est partagée : le sondage 1 attend aussi les synthèses du sondage 2.
+    queue_pending(session, survey_id=1, count=JOBS_PER_SURVEY)
+    queue_pending(session, survey_id=2, count=JOBS_PER_SURVEY)
+
+    assert survey_progress(session, 1).estimated_time_left == timedelta(minutes=30)
