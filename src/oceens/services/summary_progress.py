@@ -70,9 +70,7 @@ def survey_progress(session, survey_id):
 
     if pending:
         queued = session.exec(
-            select(func.count(Summary.summary_id)).where(
-                is_pending, Summary.survey_id == survey_id
-            )
+            select(func.count(Summary.summary_id)).where(is_pending)
         ).one()
     else:
         queued = 0
